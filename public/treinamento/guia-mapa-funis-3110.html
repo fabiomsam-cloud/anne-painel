@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Guia do Mapa dos Funis</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Bricolage+Grotesque:wght@600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* layout: coluna de leitura (~68ch) com exemplos desenhados em "telas" escuras iguais ao painel; sumário fixo no topo */
+:root{--bg:#f6f4ee;--fg:#1c2420;--muted:#5d6a63;--line:#dcd8cc;--card:#fffdf8;--accent:#0f6e5c;--accent-soft:#e3f0ea;
+ --display:"Bricolage Grotesque",Georgia,serif;--body:Figtree,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+ /* paleta FIXA das telas (igual ao painel da Anne, não muda com o tema) */
+ --p-ink:#0b1512;--p-panel:#101d19;--p-panel2:#16261f;--p-line:#1f332a;--p-gold:#f5b942;--p-teal:#35d0ba;--p-cream:#e8efe9;--p-dim:#8aa396;
+ --red:#e06f6f;--amber:#ef9a3c;--green:#6fe08c;--grey:#5f7368;--purple:#b89cff;--blue:#6fb3e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121816;--fg:#e8efe9;--muted:#9db0a6;--line:#263730;--card:#18221e;--accent:#4fd1b3;--accent-soft:#17302a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121816;--fg:#e8efe9;--muted:#9db0a6;--line:#263730;--card:#18221e;--accent:#4fd1b3;--accent-soft:#17302a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 var(--body);padding-block:0 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:860px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(28px,5vw,40px)}h2{font-size:26px;margin-top:56px;padding-top:18px;border-top:2px solid var(--line)}h3{font-size:19px;margin-top:28px}
+p,li{max-width:68ch}p{margin:10px 0}ul,ol{padding-left:22px;margin:8px 0}li{margin:4px 0}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.lead{font-size:18px;color:var(--muted);max-width:62ch}
+.capa{padding:40px 0 10px}.capa .meta{color:var(--muted);font-size:14px;margin-top:10px}
+nav.sumario{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin:0 -16px;padding:10px 16px;display:flex;gap:6px 14px;flex-wrap:wrap;font-size:13px}
+nav.sumario a{color:var(--fg);text-decoration:none;font-weight:500;padding:3px 0;border-bottom:2px solid transparent}nav.sumario a:hover{border-color:var(--accent)}
+.resumo{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:18px}
+.resumo .it{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.resumo .it b{display:block;font-family:var(--display);font-size:17px;margin-bottom:4px}.resumo .it span{color:var(--muted);font-size:14px}
+.n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:12px;font-weight:700;margin-right:6px;vertical-align:2px}
+.regra{border-left:4px solid var(--accent);background:var(--accent-soft);padding:12px 16px;border-radius:0 10px 10px 0;margin:16px 0;max-width:72ch}
+.regra b{font-family:var(--display)}
+.aviso{border-left:4px solid var(--amber);background:color-mix(in srgb,var(--amber) 12%,var(--card));padding:12px 16px;border-radius:0 10px 10px 0;margin:16px 0;max-width:72ch}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:12px 0}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tw{overflow-x:auto}
+.dot{display:inline-block;width:11px;height:11px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+kbd{font-family:var(--mono);font-size:12.5px;background:var(--card);border:1px solid var(--line);border-radius:5px;padding:1px 6px}
+.passo{display:grid;grid-template-columns:36px 1fr;gap:10px;margin:10px 0;max-width:72ch}.passo .num{font-family:var(--display);font-size:22px;color:var(--accent);line-height:1}
+
+.seta{display:inline-block;height:3px;width:46px;vertical-align:middle;border-radius:2px;margin:0 6px}
+.tela{background:var(--p-ink);color:var(--p-cream);border:1px solid var(--p-line);border-radius:14px;padding:14px 16px;margin:14px 0;font-family:var(--body);font-size:13px}
+.tela .no{display:inline-block;background:var(--p-panel2);border:1px solid var(--p-line);border-left:5px solid var(--c,#8aa396);border-radius:10px;padding:6px 10px;margin:4px 6px 4px 0;min-width:150px;vertical-align:middle}
+.tela .no small{display:block;color:var(--p-dim);font-size:10px;text-transform:uppercase;letter-spacing:.4px}.tela .no b{font-size:15px}
+.tela .rot{display:inline-block;background:var(--p-ink);border:1px solid var(--p-line);border-radius:7px;padding:1px 6px;font-size:11px;vertical-align:middle}
+</style></head><body><div class="wrap">
+<header class="capa">
+  <div class="eyebrow">Treinamento · Funis do Perpétuo</div>
+  <h1>Guia do Mapa dos Funis</h1>
+  <p class="lead">O mapa é o funil de cada mentoria desenhado, com as pessoas reais em cada passo e em cada seta. Este guia mostra como ler, o que cada cor quer dizer e o que fazer quando uma seta fica vermelha.</p>
+  <div class="meta">Publicado em 31/10/2026 · vale para as 9 contas do perpétuo (sem Black)</div>
+</header>
+<nav class="sumario"><a href="#oque">O que é</a><a href="#ler">Como ler</a><a href="#cores">Cores</a><a href="#camadas">Camadas</a><a href="#clique">Quem passou</a><a href="#vazamento">Achou um vazamento</a><a href="#vendedor">Para o vendedor</a></nav>
+
+<h2 id="oque">O que é o mapa</h2>
+<p>Cada conta (TJ-AM, SEDUC-AM, PRF, Polícias AM…) tem um <b>mapa mestre</b>: todos os funis numa tela só, em raias. De cima para baixo: TOPO (aquecimento), WEBINÁRIO, BLINDADO, CARRINHO, DISPAROS DA ANNE, DESCONTO, NUTRIÇÃO E ORGÂNICO e COMERCIAL HUMANO. À direita, o nó de MATRÍCULAS.</p>
+<p>Os números não são estimativa: vêm do Data Core, telefone a telefone. <b>Matrícula</b> é 1ª parcela paga. O dia é contado no fuso de Manaus.</p>
+<div class="regra"><b>Uma regra para tudo:</b> um nó mostra pessoas únicas no período; uma seta mostra quem passou de um nó ao outro em até 30 dias. Por isso a soma das setas que saem de um nó não precisa bater com o nó: a mesma pessoa pode seguir dois caminhos, ou nenhum.</div>
+
+<h2 id="ler">Como ler um nó e uma seta</h2>
+<div class="tela">
+  <span class="no" style="--c:#8aa396"><small>📄 página</small>Página de captação<br><b>613</b> <span style="color:var(--p-dim)">pessoas</span></span>
+  <span class="rot"><b style="color:var(--green)">477</b> · 77,8% <span style="color:var(--p-dim)">· 0 h</span></span>
+  <span class="seta" style="background:var(--green)"></span>
+  <span class="no" style="--c:#35d0ba"><small>⚡ evento</small>Entrou na aula<br><b>483</b></span>
+</div>
+<ul>
+  <li><b>613</b> pessoas se cadastraram no período.</li>
+  <li><b>477 · 77,8%</b>: das 613, 477 entraram na aula em até 30 dias, ou seja, 77,8% do nó de origem.</li>
+  <li><b>0 h</b>: tempo médio entre um passo e o outro (aqui, no mesmo dia).</li>
+  <li>A seta fica <b>mais grossa</b> quanto mais gente passa por ela.</li>
+</ul>
+<p>Os tipos de nó têm uma faixa colorida à esquerda: <span class="dot" style="background:#6fb3e0"></span>fonte (de onde vem o tráfego) · <span class="dot" style="background:#8aa396"></span>página · <span class="dot" style="background:#35d0ba"></span>evento · <span class="dot" style="background:#b89cff"></span>Anne · <span class="dot" style="background:#f5b942"></span>humano (vendedores) · <span class="dot" style="background:#6fe08c"></span>resultado · <span class="dot" style="background:#e06f6f"></span>saída.</p>
+
+<h2 id="cores">O que as cores das setas dizem</h2>
+<div class="tw"><table><tr><th>Cor</th><th>Setas entre passos do funil</th><th>Setas que chegam ao checkout ou à matrícula</th></tr>
+<tr><td><span class="dot" style="background:#6fe08c"></span>verde</td><td>50% ou mais passam</td><td>10% ou mais compram</td></tr>
+<tr><td><span class="dot" style="background:#ef9a3c"></span>âmbar</td><td>entre 20% e 50%</td><td>entre 4% e 10%</td></tr>
+<tr><td><span class="dot" style="background:#e06f6f"></span>vermelho</td><td>menos de 20%</td><td>menos de 4%</td></tr>
+<tr><td><span class="dot" style="background:#5f7368"></span>cinza / tracejada</td><td colspan="2">sem número: ligação só de desenho (ex.: TOPO aquece as fontes) ou fonte paga (mostra custo por pessoa)</td></tr></table></div>
+<div class="aviso"><b>Cores são por faixa, não por meta.</b> Uma seta vermelha diz "aqui passa pouca gente", não "aqui está errado". Carrinho abandonado → matrícula com 9% é normal; página → aula com 20% não é. Na camada <b>Previsão</b> a comparação passa a ser contra o que foi previsto para o mês.</div>
+
+<h2 id="camadas">As três camadas e os controles</h2>
+<div class="passo"><div class="num">1</div><div><b>Real</b> — números do período escolhido (mês vigente, mês anterior, 7/30/60/90 dias ou datas livres). O botão <kbd>± anterior</kbd> mostra a variação contra o período anterior de mesmo tamanho em cada nó, seta e KPI.</div></div>
+<div class="passo"><div class="num">2</div><div><b>Só o mapa</b> — esconde os números, para explicar o desenho a alguém.</div></div>
+<div class="passo"><div class="num">3</div><div><b>Previsão</b> — o que se espera do mês: taxa prevista em cada seta (dourado), verba por fonte, cenários base, otimista e pessimista, e a tabela real × esperado no ritmo dos dias já passados. Também mostra a meta do mês e a verba necessária para bater. Quem tem o link de leitura vê a previsão, mas não altera.</div></div>
+<p>Em cima do mapa: <b>matrículas, receita, mídia (Meta × 1,1383), ROAS e custo por aluno</b> do período. Na barra de estado, ✓ ou ⚠ diz se o mês está dentro ou fora da previsão. <kbd>⬇ PNG</kbd> baixa a imagem. O zoom é pelos botões no canto ou arrastando o fundo.</p>
+
+<h2 id="clique">Clique para ver quem passou</h2>
+<ul>
+  <li><b>Clique num nó:</b> ele destaca só os caminhos dele e abre, à direita, a lista de até 200 pessoas: telefone mascarado, primeiro e último evento, classe do Jev, último passo e se comprou depois.</li>
+  <li><b>Clique no número de uma seta:</b> lista quem saiu do nó de origem e se chegou ao destino, com as horas.</li>
+  <li><b>Clique numa fonte paga:</b> lista as campanhas da Meta que gastaram no período. <b>No nó de matrículas:</b> lista as vendas.</li>
+</ul>
+<p>Os telefones aparecem mascarados de propósito. Para falar com alguém, procure no Inbox da Anne pelos 4 últimos dígitos.</p>
+
+<h2 id="vazamento">Achou um vazamento: o que fazer</h2>
+<p>Siga a ordem de investigação do perpétuo, de trás para a frente:</p>
+<ol>
+  <li><b>Muito checkout, pouco pagamento</b> (checkout aberto → matrícula vermelho): problema de fechamento. Olhe o carrinho, a régua e, no comercial, os cards parados.</li>
+  <li><b>Muita negociação, pouca matrícula</b> (link enviado → matrícula): a Anne mandou o link e o lead sumiu. É aqui que o vendedor entra, depois da cadência dela.</li>
+  <li><b>Muita gente na oferta, pouca compra</b> (pitch → clicou no checkout): oferta, preço ou condição.</li>
+  <li><b>Muito cadastro, pouca audiência</b> (cadastro → entrou → pitch): lembrete, horário, promessa da aula.</li>
+  <li><b>Poucos com perfil</b> (leads × classe A/B do Jev): público errado na captação.</li>
+</ol>
+<div class="regra"><b>Na leitura de segunda-feira</b> o mapa já aponta, para cada conta, as três setas que mais caíram contra a média dos últimos 60 dias. Comece por elas.</div>
+
+<h2 id="vendedor">Para o vendedor</h2>
+<p>A raia <b>COMERCIAL HUMANO</b> mostra o seu pedaço do funil: escalado → fila a atribuir → card do vendedor → próxima ação → matrícula (ou devolvido/encerrado). A seta <i>card do vendedor → matrículas</i> é o seu número do mês. A seta <i>card → devolvido</i> não é vazamento: devolver com motivo é parte do trabalho.</p>
+<p>Lembre: a Anne é a primeira camada. O lead só chega à sua fila depois que a cadência dela terminou. Se o mapa mostrar muita gente parada em <i>link enviado</i>, é dali que a sua fila vai se encher nos próximos dias.</p>
+<p class="meta" style="color:var(--muted);font-size:14px;margin-top:40px">Dúvidas sobre o mapa: fale com o Fábio. O link de leitura é pessoal da equipe; não compartilhe fora.</p>
+</div></body></html>

@@ -11,6 +11,11 @@ export type DocTreinamento = {
 }
 export const DOCS_TREINAMENTO: DocTreinamento[] = [
   {
+    id: 'guia-mapa-funis-3110', titulo: 'Guia do Mapa dos Funis', data: '2026-10-31',
+    descricao: 'Como ler o funil desenhado de cada mentoria: nós, setas, cores, camadas Real e Previsão, clique para ver quem passou, ordem de investigação quando uma seta fica vermelha e o pedaço do vendedor na raia Comercial humano.',
+    arquivo: 'guia-mapa-funis-3110.html', publico: 'todos', tags: ['Mapa', 'Funis', 'Leitura'],
+  },
+  {
     id: 'criterios-mql-sql-prf-2910', titulo: 'PRF: MQL e SQL', data: '2026-10-29',
     descricao: 'Régua de qualificação da Elite PRF: quem fica fora (secretária eletrônica, cargo administrativo, objeção de valor e de tempo), o que faz ser MQL e SQL, ex-aluno e comprador de ingresso como prioridade, erros comuns e o que cada classe significa para a Anne e para o Comercial.',
     arquivo: 'criterios-mql-sql-prf-2910.html', publico: 'todos', tags: ['Qualificação', 'MQL', 'SQL', 'PRF'],
